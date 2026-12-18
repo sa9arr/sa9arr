@@ -1,78 +1,63 @@
-# 👋 Hello, I'm Sagar Kandel
+# Hi, I'm Sagar 👋
 
-## 🤖 About Me
-Passionate AI engineer with a background in Computer Engineering, specializing in large language models, knowledge graphs, and deep learning. 
+**AI engineer building document AI and retrieval systems.** I fine-tune vision-language models to pull structured data out of messy documents, and build RAG, multimodal RAG and GraphRAG systems that find the right context. My loop: build the pipeline, measure it, then optimize what the numbers point to.
 
----
-
-## 🛠️ Skills & Tools
-
-### Programming Languages
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-
-### Frameworks & Tools
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-
-### AI/ML & Databases
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-3A99D8?style=for-the-badge&logo=python&logoColor=white)
-![Neo4j](https://img.shields.io/badge/Neo4j-008CC1?style=for-the-badge&logo=neo4j&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-
-### Cloud Platforms
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white)
-![Azure](https://img.shields.io/badge/Microsoft_Azure-0078D4?style=for-the-badge&logo=microsoft-azure&logoColor=white)
+📍 Kathmandu, Nepal · 💬 Ask me about VLM fine-tuning, GraphRAG, or RAG evaluation
 
 ---
 
-## 🔬 Areas of Expertise
-- Large Language Models: Fine-tuning, Prompt Engineering, Agentic AI
-- Retrieval-Augmented Generation (RAG) & Knowledge Graphs
-- NLP, Summarization, and Text Analytics
-- Model Deployment & Scalable APIs with FastAPI and Docker
+## 🧠 What I've built
+
+**Document AI**
+- Fully fine-tuned three 8B vision-language models (Qwen3-VL, SenseNova-MARS, ZwZ) on ~40K multi-page documents for strict JSON extraction. Field-level consensus across the three: **+21 pts accuracy** over the existing system.
+- Took them to production on FP8 4B models with vLLM batch inference: **~60% lower latency** per document, accuracy within 4%.
+- Split scanned multi-document batches automatically: a CNN classifies each page's form type, an XGBoost model decides where one document ends. **>99.5% accuracy**, **>90% straight-through**, 20K+ images/month.
+
+**Retrieval**
+- Multimodal RAG: BM25 + dense retrieval with reranking over OCR text, plus a ColPali branch for layout-heavy pages. **Recall@10: 0.64 → 0.93.**
+- GraphRAG ingestion on LightRAG: bulk PDF pipeline extracting entities and relations into Neo4j. **Context precision: 0.55 → 0.80** over naive RAG.
+- Web-search tool and source-cited answers for an agentic research assistant.
+
+**Evaluation**
+- RAGAS + G-Eval framework comparing naive RAG, hybrid search and GraphRAG; its results picked the production retrieval architecture.
+
+**ML systems**
+- Redesigned scheduling of multi-client inference jobs on a legacy Java platform (profiled with YourKit, grouped by volume tier): **~30% lower peak memory** per job.
 
 ---
 
-## 🚀 Selected Projects
+## 🌱 Open source
 
-### Text to Storycards (2025)
-- Fine-tuned Nepali BART for news summarization and automated Instagram story posting using Instagrapi and n8n.
-
-### Football Highlights Generator (2023–2024)
-- Developed a VGG-16 based model for automatic highlight detection combining audio and visual cues.
-
-### Corn Disease Classification (2023)
-- Built a CNN with 98.8\% training accuracy; developed full-stack app with FastAPI backend and React frontend.
-
----
-## 🌟 Open Source Contributions
-- Contributed to [LightRAG](https://github.com/HKUDS/LightRAG/commits?author=sa9arr) — an open-source retrieval-augmented generation framework that enhances LLM-based search and knowledge integration.
----
-## 📈 GitHub Stats
-![Your GitHub Stats](https://github-readme-stats.vercel.app/api?username=sa9arr&show_icons=true&theme=dark)
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=sa9arr&layout=compact&theme=dark)
+**[LightRAG](https://github.com/HKUDS/LightRAG/commits?author=sa9arr)** · Fixed the GraphML-to-JSON attribute mapping in the Neo4j export, so entity types, descriptions, source IDs, edge weights and keywords land on the right nodes and relationships. Merged May 2025.
 
 ---
 
-## 🌱 Currently Learning
-- Advanced LLM Applications  
-- MLOps and Model Deployment
+## 🛠️ Side projects
+
+| Project | What it does | Stack |
+|---|---|---|
+| **Nepali News to Story Cards** | Summarizes Nepali news and auto-posts Instagram story cards. Fine-tuned on ~10K article-summary pairs, ROUGE-L 0.34 | Nepali BART, n8n, Instagrapi |
+| **Football Highlight Generator** | Detects highlight moments from crowd-audio intensity and key frames (final-year project, team lead) | VGG-16, YOLOv8, ResNet |
+| **Corn Disease Classifier** | Classifies corn leaf diseases from photos, served as a web app | CNN, FastAPI, React |
 
 ---
 
-## 📫 Connect With Me
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/sagar-kandel)  
-[![Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://x.com/sagarkdl9)  
+## 🧰 Toolkit
+
+[![Skills](https://skillicons.dev/icons?i=py,java,pytorch,tensorflow,fastapi,docker,postgres,aws,azure,git,github)](https://skillicons.dev)
+
+**Also:** vLLM · DeepSpeed · Unsloth · FP8 quantization · LangChain · LangGraph · LightRAG · ColPali · Neo4j · FAISS · Qdrant · XGBoost · RAGAS · G-Eval
+
+---
+
+## 🧭 Path so far
+
+Fusemachines (AI Apprentice) → Frost Digital Ventures, a Frost & Sullivan company (Associate AI Engineer) → Smart Data Solutions (ML Engineer)
+
+---
+
+## 📫 Say hi
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/sagar-kandel)
+[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/sagarkdl9)
 [![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sagarkandel909@gmail.com)
-
----
-
-⭐️ From [sa9arr](https://github.com/sa9arr)
