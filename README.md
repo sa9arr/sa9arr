@@ -28,7 +28,7 @@
 
 ## 🌱 Open source
 
-**[LightRAG](https://github.com/HKUDS/LightRAG/commits?author=sa9arr)** · Fixed the GraphML-to-JSON attribute mapping in the Neo4j export, so entity types, descriptions, source IDs, edge weights and keywords land on the right nodes and relationships. Merged May 2025.
+**[LightRAG](https://github.com/HKUDS/LightRAG/pull/1592)** · Fixed the GraphML-to-JSON attribute mapping in the Neo4j export, so entity types, descriptions, source IDs, edge weights and keywords land on the right nodes and relationships. Merged May 2025.
 
 ---
 
